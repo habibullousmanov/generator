@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Animated QR Code Generator</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #00f2fe, #4facfe);
+      animation: bgAnim 15s ease infinite;
+    }
+
+    @keyframes bgAnim {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .container {
+      background: rgba(255,255,255,0.95);
+      padding: 30px;
+      border-radius: 20px;
+      width: 350px;
+      text-align: center;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease;
+    }
+
+    .container:hover {
+      transform: translateY(-5px);
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #333;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      margin-bottom: 15px;
+      font-size: 15px;
+      transition: 0.3s;
+    }
+
+    input:focus {
+      border-color: #4facfe;
+      box-shadow: 0 0 10px rgba(79,172,254,0.5);
+      outline: none;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(90deg, #4facfe, #00f2fe);
+      border: none;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: linear-gradient(90deg, #00f2fe, #4facfe);
+      transform: scale(1.05);
+    }
+
+    #qrcode {
+      margin-top: 25px;
+      display: inline-block;
+      transition: transform 0.3s;
+    }
+
+    #qrcode:hover {
+      transform: rotate(5deg) scale(1.05);
+    }
+
+    @media(max-width: 400px){
+      .container{
+        width:90%;
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>QR Code Generator</h2>
+
+    <input type="text" id="text" placeholder="Matn yoki link yozing">
+    <button onclick="generateQR()">QR Code yaratish</button>
+
+    <div id="qrcode"></div>
+  </div>
+
+  <script>
+function generateQR() {
+  const qrDiv = document.getElementById("qrcode");
+  let text = document.getElementById("text").value.trim();
+
+  qrDiv.innerHTML = ""; // eski QR ni tozalash
+
+  if(text === "") {
+    alert("Iltimos matn yoki link kiriting!");
+    return;
+  }
+
+  // Agar foydalanuvchi URL kiritgan bo'lsa, http(s) qo'shish
+  if(!text.startsWith("http://") && !text.startsWith("https://")) {
+    text = "https://" + text;
+  }
+
+  new QRCode(qrDiv, {
+    text: text,
+    width: 200,
+    height: 200,
+    colorDark : "#000000",
+    colorLight : "#ffffff",
+    correctLevel : QRCode.CorrectLevel.H
+  });
+}
+
+  </script>
+
+</body>
+</html>
